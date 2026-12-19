@@ -1,0 +1,3 @@
+const jwt=require('jsonwebtoken');const User=require('../models/User');
+exports.requireAuth=async(req,res,next)=>{try{const h=req.headers.authorization||'';if(!h.startsWith('Bearer '))return res.status(401).json({message:'Token diperlukan'});const payload=jwt.verify(h.slice(7),process.env.JWT_SECRET);const user=await User.findById(payload.sub);if(!user)return res.status(401).json({message:'Pengguna tidak ditemukan'});req.user=user;next();}catch(e){return res.status(401).json({message:'Token tidak valid atau kedaluwarsa'});}};
+exports.requireAdmin=(req,res,next)=>req.user?.role==='admin'?next():res.status(403).json({message:'Akses hanya untuk admin'});
