@@ -1,48 +1,81 @@
-# 2428240161-frontend — Kuis 2, Kuis 3, Tugas 4 PAW II
+# 2428240161-frontend — PAW II Kuis 2, Kuis 3, Tugas 4
 
-Frontend React untuk API Tugas 3 (Dealer Motor / Motorcycles) milik NPM 2428240161.
+Frontend React + Vite untuk API Tugas 3 bertopik data sepeda motor (Dealer Motor). NPM ditampilkan di header konten setiap halaman.
+
+## Fitur sesuai instruksi
+
+### Kuis 2 — Build Tools (Vite)
+- Proyek React menggunakan Vite dan `vite.config.js`.
+- Routing menggunakan React Router.
+- Konfigurasi API melalui `.env` (`VITE_API_URL`).
+- Katalog mengambil data `/motorcycles` dan `/brands` dari API Tugas 3.
+- Filter model/merek/rentang harga, pagination, sorting.
+
+### Kuis 3 — Form & Validasi
+- Form register dengan validasi nama, email, password, konfirmasi password, dan kota.
+- Controlled form menggunakan React state.
+- Nested state `alamat.kota`, `alamat.jalan`, `alamat.provinsi`.
+- Form motor dengan validasi HTML dan state `spesifikasi.kapasitasCc`.
+
+### Tugas 4 — Axios & JWT
+- Axios instance dengan base URL dari `.env` dan interceptor Bearer token.
+- Login, simpan token di localStorage, logout.
+- Halaman dashboard dilindungi route.
+- CRUD motor: create, read, update, delete. Penghapusan hanya ditampilkan untuk admin dan diverifikasi backend.
 
 ## Prasyarat
-- Node.js dan npm
-- API Tugas 3 berjalan pada `http://localhost:3000`
-- MongoDB aktif
+- Node.js 20.19+ atau 22.12+ (disarankan versi LTS).
+- MongoDB lokal aktif.
+- Backend Tugas 3 tersedia pada port 3000.
+
+## Menjalankan backend
+1. Ekstrak proyek Tugas 3.
+2. Pastikan `.env` backend berisi `PORT=3000`, `MONGODB_URI=...`, `NPM=2428240161`, `CORS_ORIGIN=http://localhost:5173`, `JWT_SECRET=...`, `ADMIN_EMAIL=admin@dealer.local`, `ADMIN_PASSWORD=Admin12345!`.
+3. Terapkan patch pada folder `backend-jwt-patch/README.md`.
+4. Jalankan `npm install` lalu `npm run dev`.
+
+Akun admin awal (ubah password sebelum penggunaan nyata): `admin@dealer.local` / `Admin12345!`.
 
 ## Menjalankan frontend
-1. Ekstrak folder ini dan buka terminal pada folder `2428240161-frontend`.
-2. Jalankan `npm install`.
-3. Salin `.env.example` menjadi `.env` (PowerShell: `Copy-Item .env.example .env`).
-4. Pastikan `.env` berisi `VITE_API_URL=http://localhost:3000` dan `VITE_NPM=2428240161`.
-5. Jalankan `npm run dev` dan buka `http://localhost:5173`.
-6. Untuk memastikan build: `npm run build`.
-
-## Keterkaitan tugas
-- **Kuis 2:** Vite, React, konfigurasi `vite.config.js`, `.env`, React Router, Axios instance, daftar motor dan brand dari API.
-- **Kuis 3:** Form register dengan validasi client-side; objek alamat bersarang (`alamat.kota`); form motor dengan validasi dan spesifikasi bersarang (`spesifikasi.kapasitasCc`, `transmisi`, `bahanBakar`).
-- **Tugas 4:** Axios interceptor mengirim `Authorization: Bearer <token>`, login, simpan JWT di localStorage, halaman terlindungi, tambah/ubah/hapus. Tombol hapus hanya tampil untuk role admin.
-
-## PENTING: penyesuaian API untuk JWT
-API Tugas 3 asli yang disertakan dosen belum memiliki endpoint `/auth/login`, `/auth/register`, JWT, dan role. Agar login dan CRUD aman berjalan, terapkan patch backend di folder `backend-jwt-patch` pada project API Tugas 3. Ikuti `backend-jwt-patch/README.md`. Jangan mengira login berhasil sebelum backend patch dipasang dan diuji.
-
-## Akun admin
-Admin dibuat lewat endpoint bootstrap satu kali yang dijelaskan pada README patch. Atur `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `JWT_SECRET` pada `.env` backend. Jangan commit `.env`.
-
-## Endpoint yang dipakai frontend
-- `GET /motorcycles`, `GET /motorcycles/:id`
-- `GET /brands`
-- `POST /auth/register`, `POST /auth/login`
-- `POST /motorcycles`, `PUT /motorcycles/:id`, `DELETE /motorcycles/:id` (JWT)
-
-## Screenshot penilaian
-Ambil screenshot asli di browser setelah menjalankan aplikasi. Pastikan label **NPM: 2428240161** terlihat pada setiap screenshot. Ambil: beranda + data API, filter, register (validasi), login, halaman protected saat logout/login, tambah motor, edit motor, hapus sebagai admin, dan penolakan hapus sebagai user. Screenshot tidak disertakan sebagai bukti palsu; hasilnya harus berasal dari praktik di laptop sendiri.
-
-## GitHub
-Buat repository bernama `2428240161-frontend`, lalu:
 ```bash
-git init
-git add .
-git commit -m "Kuis 2, Kuis 3, Tugas 4 PAW II"
-git branch -M main
-git remote add origin https://github.com/USERNAME/2428240161-frontend.git
-git push -u origin main
+npm install
 ```
-Pastikan `.env`, `node_modules`, dan `dist` tidak ikut terunggah.
+Salin `.env.example` menjadi `.env`, lalu:
+```env
+VITE_API_URL=http://localhost:3000
+VITE_NPM=2428240161
+```
+Kemudian jalankan:
+```bash
+npm run dev
+```
+Buka `http://localhost:5173`.
+
+## Build
+```bash
+npm run build
+npm run preview
+```
+
+## Bukti screenshot yang perlu diambil sendiri
+1. Beranda dan NPM terlihat.
+2. Katalog data motor dari API.
+3. Filter/pencarian/pagination/sorting.
+4. Form register dan contoh validasi yang gagal.
+5. Registrasi berhasil.
+6. Login berhasil dan dashboard terproteksi.
+7. Tambah motor dan hasilnya di daftar.
+8. Edit motor dan hasil perubahan.
+9. Login sebagai user lalu uji DELETE melalui DevTools/Postman: backend harus memberi 403.
+10. Login sebagai admin lalu hapus motor: berhasil.
+
+Jangan membuat screenshot palsu. Pastikan NPM 2428240161 terlihat pada semua screenshot browser. Jangan commit `node_modules`, `dist`, atau `.env`.
+
+## Endpoint API yang dipakai
+- `GET /brands`
+- `GET /motorcycles`
+- `POST /auth/register`
+- `POST /auth/login`
+- `POST /motorcycles` (JWT)
+- `PUT /motorcycles/:id` (JWT)
+- `DELETE /motorcycles/:id` (JWT admin)

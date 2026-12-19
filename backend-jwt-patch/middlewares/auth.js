@@ -1,3 +1,4 @@
-const jwt=require('jsonwebtoken');const User=require('../models/User');
-exports.requireAuth=async(req,res,next)=>{try{const h=req.headers.authorization||'';if(!h.startsWith('Bearer '))return res.status(401).json({message:'Token diperlukan'});const payload=jwt.verify(h.slice(7),process.env.JWT_SECRET);const user=await User.findById(payload.sub);if(!user)return res.status(401).json({message:'Pengguna tidak ditemukan'});req.user=user;next();}catch(e){return res.status(401).json({message:'Token tidak valid atau kedaluwarsa'});}};
-exports.requireAdmin=(req,res,next)=>req.user?.role==='admin'?next():res.status(403).json({message:'Akses hanya untuk admin'});
+const jwt=require('jsonwebtoken');
+function auth(req,res,next){const h=req.headers.authorization||'';const token=h.startsWith('Bearer ')?h.slice(7):'';if(!token)return res.status(401).json({status:401,message:'Token JWT wajib dikirim'});try{req.user=jwt.verify(token,process.env.JWT_SECRET);next()}catch{return res.status(401).json({status:401,message:'Token tidak valid atau kedaluwarsa'})}}
+function adminOnly(req,res,next){if(req.user?.role!=='admin')return res.status(403).json({status:403,message:'Aksi ini khusus admin'});next()}
+module.exports={auth,adminOnly};

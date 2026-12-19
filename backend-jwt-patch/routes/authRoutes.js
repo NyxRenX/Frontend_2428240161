@@ -1,1 +1,1 @@
-const router=require('express').Router();const c=require('../controllers/authController');router.post('/register',c.register);router.post('/login',c.login);router.post('/bootstrap-admin',c.bootstrapAdmin);module.exports=router;
+const router=require('express').Router();const c=require('../controllers/authController');router.post('/register',c.register);router.post('/login',c.login);module.exports=router;
