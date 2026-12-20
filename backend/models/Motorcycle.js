@@ -19,6 +19,7 @@ const motorcycleSchema = new mongoose.Schema(
       required: [true, "Referensi brand wajib diisi"]
     },
     model: { type: String, required: true, trim: true },
+    gambar: { type: String, default: "" },
     harga: { type: Number, required: true, min: 0 },
     warna: { type: [String], default: [] },
     spesifikasi: { type: spesifikasiSchema, required: true }

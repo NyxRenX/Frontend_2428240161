@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 const blank = {
   brand: '',
   model: '',
+  gambar: '',
   harga: '',
   warna: '',
   spesifikasi: {
@@ -88,6 +89,7 @@ export default function Dashboard() {
     const payload = {
       brand: form.brand,
       model: form.model.trim(),
+      gambar: form.gambar.trim(),
       harga: Number(form.harga),
       warna: form.warna
         .split(',')
@@ -138,6 +140,7 @@ export default function Dashboard() {
     setForm({
       brand: m.brand?._id || m.brand,
       model: m.model,
+      gambar: m.gambar || '',
       harga: m.harga,
       warna: (m.warna || []).join(', '),
       spesifikasi: {
@@ -244,6 +247,11 @@ export default function Dashboard() {
               value={form.model}
               onChange={update}
             />
+          </label>
+
+          <label>
+            URL gambar motor
+            <input name="gambar" type="url" placeholder="https://... (opsional)" value={form.gambar} onChange={update} />
           </label>
 
           <label>
